@@ -16,24 +16,25 @@ refers to the critical process of performing initial investigations on data so a
 - If there are null values in our dataset in form of '?' only but pandas are not reading them so we will need to replace them into _np.nan_ form: <br>
 `for col in df.columns:`<br>
 &emsp;`df[co].replace({'?':np.nan},inplace=True)`<br>
-3. Visualising missing values<br>
+3. data cleaning [https://www.process.st/templates/data-cleaning-checklist/]
+4. Visualising missing values<br>
 With the help of **_Heatmap_**, we can see the amount of data that is missing form the attribute. Then we can make decisions whether to drop these missing values or replace them. Usually dropping the missing values is not advisable but sometimes it may be helpful too.<br>
 `sns.heatmap(df.isnull(),cbar=False,cmap='viridis')`<br>
 if there are many missing values, we cannot drop them as it may be important for our prediction<br>
-4. Replacing the missing values<br>
+5. Replacing the missing values<br>
 e.g. replacing with mean<br>
 `num_col = ['column1','column2']`<br>
 `for col in num_col:`<br>
 &emsp;`df[col]=pd.to_numeric(df[col])`<br>
 &emsp;`df[col].fillna(df[col].mean(),inplace=True)`<br>
-5. Asking analytical questions<br>
+6. Asking analytical questions<br>
 This is the most important part in EDA. Try to ask questions related to **_independent_** variables and **_target_** variables. For example - how fuel_type will affect the price of the car?<br>
 we can first check the correlation between different variables, this will give us a roadmap on how to proceed further.<br>
 `plt.figure(figsize=(10,10))`<br>
 `sns.heatmap(df.corr(),cbar=True,annot=True,cmap='Blues')`<br>
 then we can check the correlation coefficient from the heatmap and summarise all the positive correlations (c>=0.5) and negative correlations (c<0)<br>
-6. Visualisation<br>
-7. Conclusion from the plots
+7. Visualisation<br>
+8. Conclusion from the plots
 
 
 
