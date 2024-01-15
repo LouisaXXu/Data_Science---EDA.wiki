@@ -16,7 +16,7 @@ refers to the critical process of performing initial investigations on data so a
 - If there are null values in our dataset in form of '?' only but pandas are not reading them so we will need to replace them into _np.nan_ form: <br>
 `for col in df.columns:`<br>
 &emsp;`df[co].replace({'?':np.nan},inplace=True)`<br>
-3.[data cleaning](https://www.process.st/templates/data-cleaning-checklist/)
+3.[data cleaning](https://www.process.st/templates/data-cleaning-checklist/)<br>
 4. Visualising missing values<br>
 With the help of **_Heatmap_**, we can see the amount of data that is missing form the attribute. Then we can make decisions whether to drop these missing values or replace them. Usually dropping the missing values is not advisable but sometimes it may be helpful too.<br>
 `sns.heatmap(df.isnull(),cbar=False,cmap='viridis')`<br>
